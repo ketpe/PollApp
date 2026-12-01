@@ -16,8 +16,11 @@
         }
     </ul>
     }
-
+    @if (!isChoosed()) {
     <p class="drop_down_menu__selectedCategorie" [class.is-hidden]="selectedCategory() == 'All Surveys'">{{
-        selectedCategoryObj?.name }}</p>
+        selectedCategoryObj?.name }}</p>}
+    @if (isChoosed()){
+    <p class="drop_down_menu__selectedCategorie">Choose a Category!</p>
+    }
 
 </aside>

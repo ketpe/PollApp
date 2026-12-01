@@ -1,6 +1,7 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Surveys } from '../../services/surveys';
 import { Category } from '../../models/category.interface';
+import { FormControl } from '@angular/forms';
 
 @Component({
   imports: [],
@@ -10,11 +11,13 @@ import { Category } from '../../models/category.interface';
 })
 export class DropDownMenu {
   surveysService = inject(Surveys);
-
+  isChoosed = input<boolean>(false);
+  control = input<FormControl>(new FormControl(''));
   currentStatus = 'normal';
   selectedCategory = signal<Category | "All Surveys">('All Surveys');
   isCategoryShow = signal<boolean>(false);
   isOverview = input<boolean>(true);
+  dropdownInteracted = output<void>()
 
   /**
    * specifies the path based on the status
@@ -38,11 +41,16 @@ export class DropDownMenu {
 
   toggleDropDown() {
     this.isCategoryShow.update(value => !value);
+    this.control().markAllAsTouched();
+    this.dropdownInteracted.emit()
   }
 
   selectCategory(category: Category | "All Surveys") {
     this.selectedCategory.set(category)
     this.isCategoryShow.set(false);
+    this.control().markAllAsDirty();
+    this.dropdownInteracted.emit()
+    this.control().setValue(category)
 
   }
 

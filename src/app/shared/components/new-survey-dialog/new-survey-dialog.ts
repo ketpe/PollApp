@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, input, output, effect, afterNextRender, inject, signal } from '@angular/core';
+import { Component, ViewChild, ElementRef, input, output, effect, afterNextRender, inject, signal, computed } from '@angular/core';
 import { SurveyState } from '../survey-state/survey-state';
 import { FormBuilder, FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputField } from '../input-field/input-field';
@@ -7,6 +7,7 @@ import { dateValidator } from '../../validators/validators';
 import { INPUT_LABEL_TEXT } from '../../models/input-label-text';
 import { Checkbox } from '../checkbox/checkbox';
 import { Button } from '../button/button';
+import { log } from 'console';
 
 @Component({
   imports: [SurveyState, ReactiveFormsModule, InputField, DropDownMenu, Checkbox, Button],
@@ -21,6 +22,21 @@ export class NewSurveyDialog {
   labelText = INPUT_LABEL_TEXT;
   private fBuilder = inject(FormBuilder);
   isOpen = signal(false);
+  categoryTrigger = signal('');
+
+  onCategoryInteracted() {
+    this.categoryTrigger.update(v => v + 1);
+  }
+
+  missedCatgeroy = computed(() => {
+    this.categoryTrigger();
+    const controlCategory = this.serveyForm.get('surveyCategory');
+    if (!controlCategory) return false;
+
+    const isInteracted = controlCategory.touched || controlCategory.dirty;
+    return isInteracted && controlCategory.invalid;
+  });
+
 
 
   open() {
@@ -42,6 +58,7 @@ export class NewSurveyDialog {
     surveyName: ['', [Validators.required, Validators.minLength(4)]],
     surveyDescription: ['',],
     surveyEndDate: ['', dateValidator],
+    surveyCategory: ['', [Validators.required]],
     questions: this.fBuilder.array([this.createQuestionGroup()])
 
   })
@@ -131,4 +148,3 @@ export class NewSurveyDialog {
   }
 }
 
-// Vielleicht müssen die Antworten nicht einzel geleert werden sonder direkt das array gelöscht?
