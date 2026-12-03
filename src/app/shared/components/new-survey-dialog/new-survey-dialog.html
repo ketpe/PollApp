@@ -4,26 +4,26 @@
         <div class="new-survey-container">
             <app-survey-state purpose="state" surveyState="draft"></app-survey-state>
             <header class="new-survey-header">
-                <span class="new-survey-header-headline">Create new Servey</span>
+                <span class="new-survey-header-headline">Create new survey</span>
                 <app-button (click)="close()" [btnText]="'Cancel'" [btnVariant]="'secondary_cancel'"></app-button>
             </header>
             <article class="survey-form">
-                <form class="survey-form__form" [formGroup]="serveyForm">
+                <form class="survey-form__form" [formGroup]="surveyForm">
                     <section class="survey-form__metadata-section">
                         <aside class="survey-form__metadata-section-left">
                             <app-input-field class="survey-form__title-field" [inputFieldVariant]="'labelOnTop'"
-                                [control]="serveyForm.controls.surveyName" [labeltext]="labelText.surveyName"
+                                [control]="surveyForm.controls.surveyName" [labeltext]="labelText.surveyName"
                                 labelname="SurveyName" [hasTrash]="true"></app-input-field>
                             <app-input-field class="survey-form__end-date-field" [inputFieldVariant]="'dateInput'"
-                                [control]="serveyForm.controls.surveyEndDate" [labeltext]="labelText.surveyDate"
+                                [control]="surveyForm.controls.surveyEndDate" [labeltext]="labelText.surveyDate"
                                 labelname="SurveyEnddate" [hasTrash]="true"></app-input-field>
                             <app-drop-down-menu [isOverview]="false" class="survey-form__category-field"
-                                [isChoosed]="missedCatgeroy()" [control]="serveyForm.controls.surveyCategory"
+                                [isChoosed]="missedCatgeroy()" [control]="surveyForm.controls.surveyCategory"
                                 (dropdownInteracted)="onCategoryInteracted()"></app-drop-down-menu>
                         </aside>
                         <aside class="survey-form__metadata-section-right">
                             <app-input-field class="survey-form__description-field" [inputFieldVariant]="'textArea'"
-                                [control]="serveyForm.controls.surveyDescription"
+                                [control]="surveyForm.controls.surveyDescription"
                                 [labeltext]="labelText.surveyDescription" labelname="SurveyDescription"
                                 [hasTrash]="true"></app-input-field>
                         </aside>
@@ -65,7 +65,8 @@
                 </form>
                 <div class="survey-form__publish">
                     <app-button class="survey-form__publish-btn" [btnText]="'Publish'"
-                        [btnVariant]="'secondary_publish'" (btnClick)="addQuestion()"></app-button>
+                        [btnVariant]="'secondary_publish'" type="submit" [isDisabled]="!surveyForm.valid"
+                        (btnClick)="onPublishClick()"></app-button>
                 </div>
             </article>
         </div>

@@ -8,6 +8,9 @@ import { INPUT_LABEL_TEXT } from '../../models/input-label-text';
 import { Checkbox } from '../checkbox/checkbox';
 import { Button } from '../button/button';
 import { log } from 'console';
+import { Surveys } from '../../services/surveys';
+import { SurveyFormInput } from '../../models/survey.interface';
+import { Category } from '../../models/category.interface';
 
 @Component({
   imports: [SurveyState, ReactiveFormsModule, InputField, DropDownMenu, Checkbox, Button],
@@ -23,6 +26,7 @@ export class NewSurveyDialog {
   private fBuilder = inject(FormBuilder);
   isOpen = signal(false);
   categoryTrigger = signal('');
+  surveysService = inject(Surveys);
 
   onCategoryInteracted() {
     this.categoryTrigger.update(v => v + 1);
@@ -30,7 +34,7 @@ export class NewSurveyDialog {
 
   missedCatgeroy = computed(() => {
     this.categoryTrigger();
-    const controlCategory = this.serveyForm.get('surveyCategory');
+    const controlCategory = this.surveyForm.get('surveyCategory');
     if (!controlCategory) return false;
 
     const isInteracted = controlCategory.touched || controlCategory.dirty;
@@ -54,11 +58,11 @@ export class NewSurveyDialog {
     this.close();
   }
 
-  serveyForm = this.fBuilder.group({
+  surveyForm = this.fBuilder.group({
     surveyName: ['', [Validators.required, Validators.minLength(4)]],
     surveyDescription: ['',],
     surveyEndDate: ['', dateValidator],
-    surveyCategory: ['', [Validators.required]],
+    surveyCategory: new FormControl<Category | null>(null, Validators.required),
     questions: this.fBuilder.array([this.createQuestionGroup()])
 
   })
@@ -90,11 +94,11 @@ export class NewSurveyDialog {
   }
 
   get surveysControls() {
-    return this.serveyForm.controls
+    return this.surveyForm.controls
   }
 
   getQuestionArray() {
-    return this.serveyForm.get('questions') as FormArray;
+    return this.surveyForm.get('questions') as FormArray;
   }
 
   getQuestionControls() {
@@ -105,7 +109,7 @@ export class NewSurveyDialog {
     return this.getAnswerArray(questionIndex).controls
   }
   getAnswerArray(questionIndex: number) {
-    const questionsArray = this.serveyForm.get('questions') as FormArray;
+    const questionsArray = this.surveyForm.get('questions') as FormArray;
     const specificQuestion = questionsArray.at(questionIndex) as FormGroup;
     return (specificQuestion.get('answers') as FormArray);
   }
@@ -145,6 +149,12 @@ export class NewSurveyDialog {
     if (answers.length > 2 && answerIndex < answers.length) {
       answers.removeAt(answerIndex);
     }
+  }
+
+  onPublishClick() {
+    console.log(this.surveyForm.value);
+    this.surveysService.createSurvey(this.surveyForm.value as SurveyFormInput)
+
   }
 }
 

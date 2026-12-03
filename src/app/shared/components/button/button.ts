@@ -14,7 +14,7 @@ import { BtnType } from '../../models/types';
  */
 export class Button {
   btnText = input<string>("");
-  btnVariant = input<BtnType>('primary_new_servey');
+  btnVariant = input<BtnType>('primary_new_survey');
   btnClick = output<void>();
   isDisabled = input<boolean>(false);
   btnConfig = computed(() => {
@@ -25,7 +25,7 @@ export class Button {
 }
 
 const BTN_VARIANT = {
-  primary_new_servey: {
+  primary_new_survey: {
     class: 'primary',
     imagePath: '/images/add_circle.svg'
   },

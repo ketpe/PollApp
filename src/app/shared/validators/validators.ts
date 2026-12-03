@@ -10,7 +10,7 @@ export function dateValidator(control: AbstractControl): ValidationErrors | null
     if (!regex.test(value)) {
         return { invalidDate: '' };
     }
-    /* Check fpr Date in Future*/
+    /* Check for Date in Future*/
     const [day, month, year] = value.split(".");
     const inputDate = new Date(Number(year), Number(month) - 1, Number(day));
     const today = new Date();

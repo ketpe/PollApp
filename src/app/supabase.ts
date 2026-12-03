@@ -1,5 +1,6 @@
 import { Service, signal } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
+import { SurveyFormInput } from './shared/models/survey.interface';
 
 @Service()
 export class Supabase {
@@ -21,5 +22,20 @@ export class Supabase {
             .select('*')
         if (!categories) return
         return categories
+    }
+    async insertSurvey(formInput: SurveyFormInput) {
+        const { data, error } = await this.supabase
+            .from('surveys')
+            .insert([
+                {
+                    survey_name: formInput.surveyName,
+                    survey_description: formInput.surveyDescription,
+                    survey_due_date: formInput.surveyEndDate,
+                    category_id: formInput.surveyCategory.id
+
+                },
+            ])
+            .select()
+
     }
 }

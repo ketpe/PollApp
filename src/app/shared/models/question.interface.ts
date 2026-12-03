@@ -5,3 +5,8 @@ export interface Question {
     question_single: boolean;
     survey_id: string;
 }
+export interface FormQuestion {
+    question: string,
+    multiAnswer: boolean,
+    answers: Array<string>
+}
