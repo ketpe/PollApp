@@ -1,7 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
 import { Supabase } from '../../supabase';
 import { Category } from '../models/category.interface';
-import { SurveyFormInput } from '../models/survey.interface';
+import { Survey, SurveyFormInput } from '../models/survey.interface';
+import { Question, QuestionFromInput } from '../models/question.interface';
 
 @Service()
 export class Surveys {
@@ -16,13 +17,52 @@ export class Surveys {
 
     }
 
-    createSurvey(formInput: SurveyFormInput) {
+    async createSurvey(formInput: SurveyFormInput) {
         if (formInput.surveyEndDate != null) {
             formInput.surveyEndDate = this.convertDate(formInput.surveyEndDate)
         }
-        this.addSurvey(formInput)
+        try {
+            await this.processingAndSaveSurvey(formInput)
+        }
+        catch (error) {
+            console.error('Something went wrong during processing.:', error)
+        }
+
     }
-    addSurvey(formInput: SurveyFormInput) { }
+
+    private async processingAndSaveSurvey(formInput: SurveyFormInput) {
+        const surveyData: Survey[] | null = await this.dbService.insertSurvey(formInput)
+        if (!surveyData) return;
+        const questions = this.createQuestionsForDB(formInput, surveyData);
+        if (!questions) return;
+        const questionsData = await this.dbService.insertQuestions(questions);
+        if (!questionsData) return;
+        const answerArry = this.createAnswerForDB(formInput, questionsData);
+        if (!answerArry) return;
+        await this.dbService.insertAnswers(answerArry)
+    }
+
+    private createQuestionsForDB(formInput: SurveyFormInput, surveyData: Array<Survey>) {
+        return formInput.questions.map((question) => {
+            return {
+                question_text: question.question,
+                multi_answer: question.multiAnswer,
+                survey_id: surveyData[0].id!
+            }
+        })
+
+    }
+    private createAnswerForDB(formInput: SurveyFormInput, questionsData: Array<Question>) {
+        return questionsData.flatMap((question, index) => {
+            const currentQuestion = formInput.questions[index].answers
+            return currentQuestion.map((answer) => {
+                return {
+                    answer_text: answer,
+                    question_id: question.id
+                }
+            })
+        })
+    }
 
     convertDate(date: string) {
         const dateString = new Date(date)

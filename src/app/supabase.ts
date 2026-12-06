@@ -1,6 +1,8 @@
 import { Service, signal } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
-import { SurveyFormInput } from './shared/models/survey.interface';
+import { Survey, SurveyFormInput } from './shared/models/survey.interface';
+import { FormQuestion, Question, QuestionFromInput } from './shared/models/question.interface';
+import { Answers, AnswersFormInput } from './shared/models/answers.interface';
 
 @Service()
 export class Supabase {
@@ -36,6 +38,20 @@ export class Supabase {
                 },
             ])
             .select()
-
+        return data
+    }
+    async insertQuestions(question: Array<QuestionFromInput>) {
+        const { data, error } = await this.supabase
+            .from('questions')
+            .insert(question)
+            .select()
+        return data
+    }
+    async insertAnswers(answer: Array<AnswersFormInput>) {
+        const { data, error } = await this.supabase
+            .from('answers')
+            .insert(answer)
+            .select()
+        return data
     }
 }
