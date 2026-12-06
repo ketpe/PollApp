@@ -120,7 +120,7 @@ export class NewSurveyDialog {
   }
 
   isQuestionLimitReached() {
-    const questionsArrayLenght = this.getQuestionArray.length;
+    const questionsArrayLenght = this.getQuestionArray().length;
     if (questionsArrayLenght > 5) {
       return true;
     } else {

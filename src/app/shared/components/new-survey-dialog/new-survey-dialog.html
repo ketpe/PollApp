@@ -29,22 +29,23 @@
                         </aside>
                     </section>
                     <section class="survey-form__questions-section">
-                        @for (item of getQuestionControls(); track $index; let questionIndex = $index) {
+                        @for (question of getQuestionControls(); track $index; let questionIndex = $index) {
                         <aside class="survey-form__question-container">
                             <app-input-field class="survey-form__question-title-field"
-                                [inputFieldVariant]="'labelOnTopWithTrash'" [control]="$any(item).get('question')"
+                                [inputFieldVariant]="'labelOnTopWithTrash'" [control]="$any(question).get('question')"
                                 [labeltext]="questionIndex + 1 + '. ' + labelText.question" placeholder=""
                                 labelname="Question{{$index}}" [hasTrash]="true"
                                 (deleteBtnPressed)="removeQuestion(questionIndex)"></app-input-field>
                             <span class="survey-form__answer-headline">Answers</span>
                             <app-checkbox class="survey-form__answer-multicheckbox" labelname="multiAnswer{{$index}}"
                                 [labeltext]="labelText.multiAnswer"
-                                [control]="$any(item).get('multiAnswer')"></app-checkbox>
+                                [control]="$any(question).get('multiAnswer')"></app-checkbox>
                             <div class="survey-form__answer-inputs">
-                                @for (item of getAnswerControls(questionIndex); track $index; let answerIndex = $index)
+                                @for (answer of getAnswerControls(questionIndex); track $index; let answerIndex =
+                                $index)
                                 {
                                 <app-input-field class="survey-form__answer-input" [inputFieldVariant]="'labelOnLeft'"
-                                    [control]="$any(item)" [labeltext]="getAlphabeticalLetterForLabel(answerIndex)"
+                                    [control]="$any(answer)" [labeltext]="getAlphabeticalLetterForLabel(answerIndex)"
                                     placeholder="" labelname="answer{{answerIndex}}" [hasTrash]="true"
                                     (deleteBtnPressed)="removeAnswer(questionIndex, answerIndex)">
                                 </app-input-field>
