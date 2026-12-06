@@ -75,7 +75,7 @@ export class NewSurveyDialog {
     })
   }
   addQuestion() {
-    const questionArray = this.getQuestionControls()
+    const questionArray = this.getQuestionArray()
     const newQuestiongroup = this.createQuestionGroup();
     questionArray.push(newQuestiongroup);
   }
