@@ -20,6 +20,7 @@ export class Button {
   btnConfig = computed(() => {
     return BTN_VARIANT[this.btnVariant()];
   });
+  btnHover = output<void>();
 
 
 }

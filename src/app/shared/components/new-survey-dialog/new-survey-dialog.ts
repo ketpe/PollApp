@@ -152,9 +152,18 @@ export class NewSurveyDialog {
   }
 
   onPublishClick() {
-    console.log(this.surveyForm.value);
+    if (this.surveyForm.invalid) {
+      this.surveyForm.markAllAsTouched();
+      return;
+    }
     this.surveysService.createSurvey(this.surveyForm.value as SurveyFormInput)
+    this.surveyForm.reset();
+    this.close();
 
+  }
+  onHoverOrTouch() {
+    console.log('Hover/Touch fired')
+    this.surveyForm.markAllAsTouched()
   }
 }
 

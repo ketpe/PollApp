@@ -5,6 +5,11 @@
     cursor: pointer;
 }
 
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .primary_btn {
     width: 138px;
     height: 48px;

@@ -67,7 +67,7 @@
                 <div class="survey-form__publish">
                     <app-button class="survey-form__publish-btn" [btnText]="'Publish'"
                         [btnVariant]="'secondary_publish'" type="submit" [isDisabled]="!surveyForm.valid"
-                        (btnClick)="onPublishClick()"></app-button>
+                        (btnClick)="onPublishClick()" (btnHover)="onHoverOrTouch()"></app-button>
                 </div>
             </article>
         </div>

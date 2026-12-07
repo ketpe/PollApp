@@ -2,7 +2,7 @@ import { inject, Service, signal } from '@angular/core';
 import { Supabase } from '../../supabase';
 import { Category } from '../models/category.interface';
 import { Survey, SurveyFormInput } from '../models/survey.interface';
-import { Question, QuestionFromInput } from '../models/question.interface';
+import { Question } from '../models/question.interface';
 
 @Service()
 export class Surveys {
@@ -23,6 +23,7 @@ export class Surveys {
         }
         try {
             await this.processingAndSaveSurvey(formInput)
+
         }
         catch (error) {
             console.error('Something went wrong during processing.:', error)
