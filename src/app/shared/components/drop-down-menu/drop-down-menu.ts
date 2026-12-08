@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { Surveys } from '../../services/surveys';
 import { Category } from '../../models/category.interface';
 import { FormControl } from '@angular/forms';
@@ -18,6 +18,7 @@ export class DropDownMenu {
   isCategoryShow = signal<boolean>(false);
   isOverview = input<boolean>(true);
   dropdownInteracted = output<void>()
+
 
   /**
    * specifies the path based on the status
@@ -58,6 +59,14 @@ export class DropDownMenu {
     const current = this.selectedCategory();
     return typeof current === 'object' ? current : null;
   }
-}
 
+  touchSyncEffect = effect((onCleanup) => {
+    const ctrl = this.control();
+    if (!ctrl) return;
+    const subscription = ctrl.events.subscribe(() => {
+      this.dropdownInteracted.emit()
+    });
+    onCleanup(() => subscription.unsubscribe());
+  });
+}
 

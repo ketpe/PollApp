@@ -27,10 +27,7 @@ export class NewSurveyDialog {
   isOpen = signal(false);
   categoryTrigger = signal('');
   surveysService = inject(Surveys);
-
-  onCategoryInteracted() {
-    this.categoryTrigger.update(v => v + 1);
-  }
+  validationTrigger = signal(0);
 
   missedCatgeroy = computed(() => {
     this.categoryTrigger();
@@ -41,7 +38,9 @@ export class NewSurveyDialog {
     return isInteracted && controlCategory.invalid;
   });
 
-
+  onCategoryInteracted() {
+    this.categoryTrigger.update(v => v + 1);
+  }
 
   open() {
     this.isOpen.set(true)

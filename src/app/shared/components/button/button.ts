@@ -30,9 +30,9 @@ const BTN_VARIANT = {
     class: 'primary',
     imagePath: '/images/add_circle.svg'
   },
-  secondary_publish: {
-    class: 'secondary',
-    imagePath: ''
+  primary_publish: {
+    class: 'primary',
+    imagePath: '/images/check.svg'
   },
   secondary_cancel: {
     class: 'secondary_dialog',

@@ -1,8 +1,10 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { InputFieldVariant, Labeltext } from '../../models/types';
+import { InputFieldVariant } from '../../models/types';
 import { DeleteButton } from '../delete-button/delete-button';
 import { VALIDATOR_MESSAGE } from '../../models/validator-messages';
+import { toSignal } from '@angular/core/rxjs-interop';
+
 
 @Component({
   imports: [ReactiveFormsModule, DeleteButton],
@@ -18,8 +20,17 @@ export class InputField {
   inputFieldVariant = input<InputFieldVariant>("noLabel");
   control = input<FormControl>(new FormControl(''));
   deleteBtnPressed = output<void>();
-
   private touchTrigger = signal(0);
+  controlEvents = toSignal(this.control().events, { initialValue: null });
+
+  touchSyncEffect = effect((onCleanup) => {
+    const ctrl = this.control();
+    if (!ctrl) return;
+    const subscription = ctrl.events.subscribe(() => {
+      this.touchTrigger.update(v => v + 1)
+    });
+    onCleanup(() => subscription.unsubscribe());
+  });
 
   onDateSelected(event: Event) {
     const inputElement = event.target as HTMLInputElement;
@@ -30,30 +41,24 @@ export class InputField {
       this.control().setValue(newDate);
       this.control().markAsDirty();
       this.control().markAsTouched();
-      this.touchTrigger.update(v => v + 1);
     }
   }
 
   onBlur() {
     this.control().markAsTouched();
-    this.touchTrigger.update(v => v + 1);
   }
 
   onInput() {
     this.control().markAsDirty();
-    this.touchTrigger.update(v => v + 1);
   }
 
 
   errorMessage = computed(() => {
     this.touchTrigger();
-
     const ctrl = this.control();
     const error = ctrl.errors;
-
     if (!error) return '';
     if (!ctrl.touched && !ctrl.dirty) return '';
-
     const errorKey = Object.keys(error)[0] as keyof typeof VALIDATOR_MESSAGE;
     return VALIDATOR_MESSAGE[errorKey] || errorKey;
   });
