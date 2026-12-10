@@ -1,5 +1,5 @@
 import { Category } from "./category.interface";
-import { FormQuestion } from "./question.interface";
+import { FormQuestion, Question } from "./question.interface";
 
 export interface Survey {
     id?: string;
@@ -16,4 +16,11 @@ export interface SurveyFormInput {
     surveyEndDate: string | null,
     surveyCategory: Category,
     questions: Array<FormQuestion>,
+}
+
+export interface DBSurvey extends Survey {
+    categories: Category,
+    questions: Array<Question>,
+    survey_count_finished: number | null,
+
 }

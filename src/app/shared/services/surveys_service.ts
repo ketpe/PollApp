@@ -1,20 +1,25 @@
 import { inject, Service, signal } from '@angular/core';
 import { Supabase } from '../../supabase';
 import { Category } from '../models/category.interface';
-import { Survey, SurveyFormInput } from '../models/survey.interface';
+import { DBSurvey, Survey, SurveyFormInput } from '../models/survey.interface';
 import { Question } from '../models/question.interface';
 
 @Service()
 export class Surveys {
     private dbService = inject(Supabase);
     categories = signal<Category[]>([]);
+    surveys = signal<DBSurvey[]>([]);
 
     async loadCategories() {
-        let dbCategories = await this.dbService.loadCategories()
+        let dbCategories = await this.dbService.loadCategoriesfromDB()
         if (!dbCategories) return
         this.categories.set(dbCategories);
-        console.log(this.categories());
+    }
 
+    async loadSurveys() {
+        let dbSurveys = await this.dbService.loadSurveysfromDB()
+        if (!dbSurveys) return;
+        this.surveys.set(dbSurveys);
     }
 
     async createSurvey(formInput: SurveyFormInput) {

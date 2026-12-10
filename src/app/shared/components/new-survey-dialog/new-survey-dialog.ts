@@ -8,7 +8,7 @@ import { INPUT_LABEL_TEXT } from '../../models/input-label-text';
 import { Checkbox } from '../checkbox/checkbox';
 import { Button } from '../button/button';
 import { log } from 'console';
-import { Surveys } from '../../services/surveys';
+import { Surveys } from '../../services/surveys_service';
 import { SurveyFormInput } from '../../models/survey.interface';
 import { Category } from '../../models/category.interface';
 
@@ -161,7 +161,6 @@ export class NewSurveyDialog {
 
   }
   onHoverOrTouch() {
-    console.log('Hover/Touch fired')
     this.surveyForm.markAllAsTouched()
   }
 }

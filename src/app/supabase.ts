@@ -18,13 +18,24 @@ export class Supabase {
         return this.client;
     }
 
-    async loadCategories() {
+    async loadCategoriesfromDB() {
         let { data: categories, error } = await this.supabase
             .from('categories')
             .select('*')
         if (!categories) return
         return categories
     }
+
+    async loadSurveysfromDB() {
+        let { data: surveys, error } = await this.supabase
+            .from('surveys')
+            .select('*, categories(*),questions(*, answers(*))')
+        if (!surveys) return
+        console.log(surveys);
+
+        return surveys
+    }
+
     async insertSurvey(formInput: SurveyFormInput) {
         const { data, error } = await this.supabase
             .from('surveys')

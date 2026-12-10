@@ -1,5 +1,5 @@
 import { Component, effect, inject, input, output, signal } from '@angular/core';
-import { Surveys } from '../../services/surveys';
+import { Surveys } from '../../services/surveys_service';
 import { Category } from '../../models/category.interface';
 import { FormControl } from '@angular/forms';
 

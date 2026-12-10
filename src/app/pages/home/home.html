@@ -20,9 +20,11 @@
         <article class="home_main-surveys-list-soonending">
             <p class="home_main-surveys-list-soonending-info--noshow">No ending soon surveys right now</p>
             <ul class="home_main-surveys-list-soonending-content">
-                <li><app-highlight-card source="highlight"></app-highlight-card></li>
-                <li><app-highlight-card source="highlight"></app-highlight-card></li>
-                <li><app-highlight-card source="highlight"></app-highlight-card></li>
+                @for (survey of surveyService.surveys(); track $index) {
+                <li><app-highlight-card source="highlight" [currentSurvey]="survey"></app-highlight-card></li>
+                }
+                <!-- <li><app-highlight-card source="highlight"></app-highlight-card></li>
+                <li><app-highlight-card source="highlight"></app-highlight-card></li> -->
             </ul>
         </article>
         <article class="home_main-surveys-list-filtered">

@@ -3,7 +3,7 @@ import { HomeHeader } from '../../layout/components/home-header/home-header';
 import { HighlightCard } from '../../shared/components/highlight-card/highlight-card';
 import { FilterButton } from '../../shared/components/filter-button/filter-button';
 import { DropDownMenu } from '../../shared/components/drop-down-menu/drop-down-menu';
-import { Surveys } from '../../shared/services/surveys';
+import { Surveys } from '../../shared/services/surveys_service';
 import { NewSurveyDialog } from '../../shared/components/new-survey-dialog/new-survey-dialog';
 import { Button } from '../../shared/components/button/button';
 
@@ -20,6 +20,7 @@ export class Home {
 
   async ngOnInit() {
     await this.surveyService.loadCategories();
+    await this.surveyService.loadSurveys();
   }
 
   openNewSurveyDialog() {

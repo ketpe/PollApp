@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { SurveyState } from '../survey-state/survey-state';
+import { DBSurvey, Survey } from '../../models/survey.interface';
 
 @Component({
   imports: [SurveyState],
@@ -9,6 +10,8 @@ import { SurveyState } from '../survey-state/survey-state';
 })
 export class HighlightCard {
   source = input<string>('highlight');
+  currentSurvey = input<DBSurvey>();
+
   get cardPrefix() {
     return this.source() === 'highlight' ? 'highlight_card' : 'survey_card';
   }
