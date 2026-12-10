@@ -1,4 +1,5 @@
 import { AbstractControl, ValidationErrors, } from '@angular/forms';
+import { transformDateInGermanFomat } from '../utils/date.util';
 
 export function dateValidator(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
@@ -11,10 +12,9 @@ export function dateValidator(control: AbstractControl): ValidationErrors | null
         return { invalidDate: '' };
     }
     /* Check for Date in Future*/
-    const [day, month, year] = value.split(".");
-    const inputDate = new Date(Number(year), Number(month) - 1, Number(day));
+
+    const inputDate = transformDateInGermanFomat(value);
     const today = new Date();
-    inputDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
     if (inputDate.getTime() < today.getTime()) {
         return { DateInPast: '' }

@@ -3,6 +3,7 @@ import { Supabase } from '../../supabase';
 import { Category } from '../models/category.interface';
 import { DBSurvey, Survey, SurveyFormInput } from '../models/survey.interface';
 import { Question } from '../models/question.interface';
+import { transformDateInGermanFomat } from '../utils/date.util';
 
 @Service()
 export class Surveys {
@@ -23,9 +24,7 @@ export class Surveys {
     }
 
     async createSurvey(formInput: SurveyFormInput) {
-        if (formInput.surveyEndDate != null) {
-            formInput.surveyEndDate = this.convertDate(formInput.surveyEndDate)
-        }
+        formInput.surveyEndDate = formInput.surveyEndDate ? this.convertDate(formInput.surveyEndDate) : null
         try {
             await this.processingAndSaveSurvey(formInput)
 
@@ -71,7 +70,9 @@ export class Surveys {
     }
 
     convertDate(date: string) {
-        const dateString = new Date(date)
+        const dateString = transformDateInGermanFomat(date);
         return dateString.toISOString();
     }
+
+
 }
