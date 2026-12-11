@@ -1,49 +1,50 @@
-<header class="home_header">
-    <app-home-header class="home_header-img"></app-home-header>
-</header>
-<main class="home_main">
-    <section class="home_main-hero">
-        <aside class="home_main-hero-left">
-            <h1 class="hero-headline">Collect Feedback, Unlock Ideas</h1>
-            <p class="hero-subline">Create and share surveys in minutes – from team events to workplace culture. Collect
-                opinions, engage your audience, and turn feedback into action.</p>
-            <app-button (click)="openNewSurveyDialog()" [btnText]="'New survey'"
-                [btnVariant]="'primary_new_survey'"></app-button>
-        </aside>
-        <aside class="home_main-hero-right">
-            <img src="/images/Visual 3.svg" alt="" srcset=""><!-- Platzhalter für Animation -->
-        </aside>
-    </section>
-    <section class="home_main-surveys">
-        <h2>Your surveys</h2>
-        <p class="home_main-surveys-list-ending-subline">Ending soon surveys</p>
-        <article class="home_main-surveys-list-soonending">
-            <p class="home_main-surveys-list-soonending-info--noshow">No ending soon surveys right now</p>
-            <ul class="home_main-surveys-list-soonending-content">
-                @for (survey of surveyService.surveys(); track $index) {
-                <li><app-highlight-card source="highlight" [currentSurvey]="survey"></app-highlight-card></li>
-                }
-                <!-- <li><app-highlight-card source="highlight"></app-highlight-card></li>
-                <li><app-highlight-card source="highlight"></app-highlight-card></li> -->
-            </ul>
-        </article>
-        <article class="home_main-surveys-list-filtered">
-            <header class="home_main-surveys-list-filtered_header">
-                <span class="home_main-surveys-list-filtered_header-left">
-                    <app-filter-button label="filter-active" [isActive]="true"></app-filter-button>
-                    <app-filter-button label="filter-past" [isActive]="false"></app-filter-button>
-                </span>
-                <app-drop-down-menu [isOverview]="true"></app-drop-down-menu>
-            </header>
-            <aside class="home_main-surveys-filtered-content">
-                <ul class="home_main-surveys-filtered-list">
-                    <li><app-highlight-card source="survey"></app-highlight-card></li>
-                    <li><app-highlight-card source="survey"></app-highlight-card></li>
-                    <li><app-highlight-card source="survey"></app-highlight-card></li>
-                    <li><app-highlight-card source="survey"></app-highlight-card></li>
-                </ul>
+<div class="home_wrapper">
+    <header class="home_header">
+        <app-home-header class="home_header-img"></app-home-header>
+    </header>
+    <main class="home_main">
+        <section class="home_main-hero">
+            <aside class="home_main-hero-left">
+                <h1 class="hero-headline">Collect Feedback, Unlock Ideas</h1>
+                <p class="hero-subline">Create and share surveys in minutes – from team events to workplace culture.
+                    Collect
+                    opinions, engage your audience, and turn feedback into action.</p>
+                <app-button (click)="openNewSurveyDialog()" [btnText]="'New survey'"
+                    [btnVariant]="'primary_new_survey'"></app-button>
             </aside>
-        </article>
-    </section>
-    <app-new-survey-dialog #surveyDialogComp></app-new-survey-dialog>
-</main>
+            <aside class="home_main-hero-right">
+                <img src="/images/Visual 3.svg" alt="" srcset=""><!-- Platzhalter für Animation -->
+            </aside>
+        </section>
+        <section class="home_main-surveys">
+            <h2>Your surveys</h2>
+            <p class="home_main-surveys-list-ending-subline">Ending soon surveys</p>
+            <article class="home_main-surveys-list-soonending">
+                <!-- <p class="home_main-surveys-list-soonending-info--noshow">No ending soon surveys right now</p> -->
+                <ul class="home_main-surveys-list-soonending-content">
+                    @for (survey of surveyService.surveys(); track $index) {
+                    <li><app-highlight-card source="highlight" [currentSurvey]="survey"></app-highlight-card></li>
+                    }
+                </ul>
+            </article>
+            <article class="home_main-surveys-list-filtered">
+                <header class="home_main-surveys-list-filtered_header">
+                    <span class="home_main-surveys-list-filtered_header-left">
+                        <app-filter-button label="filter-active" [isActive]="true"></app-filter-button>
+                        <app-filter-button label="filter-past" [isActive]="false"></app-filter-button>
+                    </span>
+                    <app-drop-down-menu [isOverview]="true"></app-drop-down-menu>
+                </header>
+                <aside class="home_main-surveys-filtered-content">
+                    <ul class="home_main-surveys-filtered-list">
+                        <li><app-highlight-card source="survey"></app-highlight-card></li>
+                        <li><app-highlight-card source="survey"></app-highlight-card></li>
+                        <li><app-highlight-card source="survey"></app-highlight-card></li>
+                        <li><app-highlight-card source="survey"></app-highlight-card></li>
+                    </ul>
+                </aside>
+            </article>
+        </section>
+        <app-new-survey-dialog #surveyDialogComp></app-new-survey-dialog>
+    </main>
+</div>

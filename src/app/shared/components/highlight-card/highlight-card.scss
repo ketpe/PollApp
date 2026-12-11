@@ -11,6 +11,8 @@
     flex-direction: column;
     background-color: color.$background-card-white;
     height: 310px;
+    width: 100%;
+    box-sizing: border-box;
     border-top-right-radius: 80px;
     gap: 10px;
 
@@ -38,6 +40,7 @@
 
 .survey_card {
     height: 130px;
+    width: 100%;
     background-color: color.$secondary-purpel ;
     padding: 12px 20px;
     text-shadow: none;

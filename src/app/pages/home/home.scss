@@ -3,17 +3,31 @@
 
 :host {
     display: block;
-    // width: 100%;
     min-height: 100vh;
     padding: 0px 111px;
     background-color: color.$primary-purpel;
     padding-bottom: 48px; //FIXME - Wieder raus nehmen !
 }
 
+.home_wrapper {
+    min-height: 100vh;
+    background-color: color.$primary-purpel;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
 
 .home_header {
     padding-top: 39px;
+    width: min(1120px, 92vw);
     display: flex;
+    max-width: 1042px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: flex-start;
 }
 
 .home_main {
@@ -24,14 +38,21 @@
 
     &-hero {
 
-        display: flex;
-        gap: 40px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto;
         justify-content: center;
+        align-items: center;
+        max-width: 1042px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
 
         &-left {
+            text-align: left;
+
             .hero-headline {
                 color: color.$primary-orange;
-
                 @include mixin.font ("Nerko One", 100px, 400, regular, 89px);
             }
 
@@ -59,7 +80,9 @@
     &-surveys {
         text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.251);
         max-width: 1042px;
-
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
 
         h2 {
             display: flex;
@@ -72,15 +95,22 @@
         p {
             color: white;
             @include mixin.font ("Mulish", 32px, 500, medium);
+            text-align: left;
         }
 
         &-list-soonending-content {
-            display: flex;
-            flex-direction: row;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 32px;
             list-style: none;
             padding: 0 0 40px 0;
             margin: 0;
+            width: 100%;
+
+            li {
+                display: flex;
+                width: 100%;
+            }
 
         }
 
@@ -101,10 +131,11 @@
         list-style: none;
         gap: 16px;
         padding: 0;
-        justify-content: space-between;
+        width: 100%;
 
         & li {
-            flex: 1;
+            display: flex;
+            width: 100%;
         }
     }
 }
