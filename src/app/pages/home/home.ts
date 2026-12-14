@@ -1,4 +1,4 @@
-import { Component, inject, signal, ViewChild } from '@angular/core';
+import { Component, computed, inject, signal, ViewChild } from '@angular/core';
 import { HomeHeader } from '../../layout/components/home-header/home-header';
 import { HighlightCard } from '../../shared/components/highlight-card/highlight-card';
 import { FilterButton } from '../../shared/components/filter-button/filter-button';
@@ -27,4 +27,15 @@ export class Home {
     this.surveyDialog.open();
   }
 
+  soonEndingSurveys = computed(() => {
+    const surveys = this.surveyService.surveys()
+    if (!surveys) return [];
+    const result = surveys
+      .filter((survey) => new Date() < new Date(survey.survey_due_date))
+      .sort((a, b) => new Date(a.survey_due_date).getTime() - new Date(b.survey_due_date).getTime());
+
+    return result
+  })
 }
+
+

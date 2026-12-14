@@ -30,9 +30,9 @@ export class Supabase {
         let { data: surveys, error } = await this.supabase
             .from('surveys')
             .select('*, categories(*),questions(*, answers(*))')
+            .order('survey_due_date', { ascending: true, nullsFirst: false })
         if (!surveys) return
         console.log(surveys);
-
         return surveys
     }
 
