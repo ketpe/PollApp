@@ -6,6 +6,9 @@ import { DropDownMenu } from '../../shared/components/drop-down-menu/drop-down-m
 import { Surveys } from '../../shared/services/surveys_service';
 import { NewSurveyDialog } from '../../shared/components/new-survey-dialog/new-survey-dialog';
 import { Button } from '../../shared/components/button/button';
+import { Category } from '../../shared/models/category.interface';
+import { Survey } from '../../shared/models/survey.interface';
+import { log } from 'console';
 
 
 @Component({
@@ -17,6 +20,8 @@ import { Button } from '../../shared/components/button/button';
 export class Home {
   surveyService = inject(Surveys);
   @ViewChild('surveyDialogComp') surveyDialog!: NewSurveyDialog;
+  filterActive = signal<boolean>(true);
+  selectedCategory = signal<Category | null | 'All Surveys'>(null);
 
   async ngOnInit() {
     await this.surveyService.loadCategories();
@@ -36,6 +41,39 @@ export class Home {
 
     return result
   })
+
+  activeOrPastSurveys = computed(() => {
+    const surveys = this.surveyService.surveys()
+    const currentCategory = this.selectedCategory();
+    if (!surveys) return [];
+    if (this.filterActive()) {
+      return surveys.filter((survey) =>
+        this.isSurveyMatchingFilter(survey, this.filterActive())
+      );
+    } else {
+      return surveys.filter((survey) =>
+        this.isSurveyMatchingFilter(survey, this.filterActive())
+      );
+    }
+  })
+
+  private isSurveyMatchingFilter(survey: Survey, filterActive: boolean) {
+    const dateInFuture = filterActive
+      ? (!survey.survey_due_date || new Date() < new Date(survey.survey_due_date))
+      : (survey.survey_due_date ? new Date() > new Date(survey.survey_due_date) : false);
+    const cat = this.selectedCategory();
+    const categoryfiltered = cat === "All Surveys" || cat === null || survey.category_id === cat?.id;
+    return dateInFuture && categoryfiltered;
+  }
+
+  toggleFilter(filterIsActive: boolean) {
+    if (filterIsActive) return;
+    this.filterActive.update((value) => !value);
+  }
+  onSelectCategory(selected: Category | "All Surveys" | null) {
+    this.selectedCategory.set(selected)
+
+  }
 }
 
 

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -10,7 +10,8 @@ export class FilterButton {
   label = input.required<string>();
   btnType = "";
   btnText = "Active survey"
-  isActive = input<boolean>();
+  isActive = input<boolean>(false);
+  filterClick = output<boolean>();
 
   ngOnInit() {
     this.setBtnType()

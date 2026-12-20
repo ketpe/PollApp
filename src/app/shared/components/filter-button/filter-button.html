@@ -1,1 +1,1 @@
-<button class="btn-filter" [class.active]="isActive()">{{btnText}}</button>
+<button class="btn-filter" [class.active]="isActive()" (click)="filterClick.emit(isActive())">{{btnText}}</button>

@@ -17,7 +17,7 @@ export class DropDownMenu {
   selectedCategory = signal<Category | "All Surveys">('All Surveys');
   isCategoryShow = signal<boolean>(false);
   isOverview = input<boolean>(true);
-  dropdownInteracted = output<void>()
+  dropdownInteracted = output<Category | "All Surveys">();
 
 
   /**
@@ -43,14 +43,13 @@ export class DropDownMenu {
   toggleDropDown() {
     this.isCategoryShow.update(value => !value);
     this.control().markAllAsTouched();
-    this.dropdownInteracted.emit()
   }
 
   selectCategory(category: Category | "All Surveys") {
     this.selectedCategory.set(category)
     this.isCategoryShow.set(false);
     this.control().markAllAsDirty();
-    this.dropdownInteracted.emit()
+    this.dropdownInteracted.emit(category)
     this.control().setValue(category)
 
   }
@@ -64,7 +63,7 @@ export class DropDownMenu {
     const ctrl = this.control();
     if (!ctrl) return;
     const subscription = ctrl.events.subscribe(() => {
-      this.dropdownInteracted.emit()
+      this.dropdownInteracted
     });
     onCleanup(() => subscription.unsubscribe());
   });

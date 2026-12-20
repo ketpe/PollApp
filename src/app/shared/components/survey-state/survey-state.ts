@@ -18,9 +18,7 @@ export class SurveyState {
 
   displayText = computed(() => {
     if (this.purpose() === "time remain") {
-      const dueDate = this.currentSurvey()?.survey_due_date
-      if (!dueDate) return;
-      return "Ends in " + calculateRemainingDays(dueDate) + " Day";
+      return this.createTextforTimeRemain()
     } else {
       if (this.surveyState() === "draft") {
         return "Draft";
@@ -30,4 +28,15 @@ export class SurveyState {
     }
   })
 
+  createTextforTimeRemain() {
+    const dueDate = this.currentSurvey()?.survey_due_date
+    if (!dueDate) return;
+    const remainingDays = calculateRemainingDays(dueDate);
+    if (!remainingDays) return
+    if (remainingDays < 0) {
+      return "Ends " + Math.abs(remainingDays) + " Days ago";
+    } else {
+      return "Ends in " + remainingDays + " Day";
+    }
+  }
 }

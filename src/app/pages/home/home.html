@@ -32,17 +32,18 @@
             <article class="home_main-surveys-list-filtered">
                 <header class="home_main-surveys-list-filtered_header">
                     <span class="home_main-surveys-list-filtered_header-left">
-                        <app-filter-button label="filter-active" [isActive]="true"></app-filter-button>
-                        <app-filter-button label="filter-past" [isActive]="false"></app-filter-button>
+                        <app-filter-button label="filter-active" [isActive]="filterActive()"
+                            (filterClick)="toggleFilter($event)"></app-filter-button>
+                        <app-filter-button label="filter-past" [isActive]="!filterActive()"
+                            (filterClick)="toggleFilter($event)"></app-filter-button>
                     </span>
-                    <app-drop-down-menu [isOverview]="true"></app-drop-down-menu>
+                    <app-drop-down-menu [isOverview]="true"
+                        (dropdownInteracted)="onSelectCategory($event)"></app-drop-down-menu>
                 </header>
                 <aside class="home_main-surveys-filtered-content">
                     <ul class="home_main-surveys-filtered-list">
-                        <li><app-highlight-card source="survey"></app-highlight-card></li>
-                        <li><app-highlight-card source="survey"></app-highlight-card></li>
-                        <li><app-highlight-card source="survey"></app-highlight-card></li>
-                        <li><app-highlight-card source="survey"></app-highlight-card></li>
+                        @for (survey of activeOrPastSurveys(); track $index) {
+                        <li><app-highlight-card source="survey" [currentSurvey]="survey"></app-highlight-card></li>}
                     </ul>
                 </aside>
             </article>
