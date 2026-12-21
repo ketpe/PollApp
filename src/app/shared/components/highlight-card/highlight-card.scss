@@ -41,6 +41,7 @@
 .survey_card {
     height: 130px;
     width: 100%;
+    max-width: 100%;
     background-color: color.$secondary-purpel ;
     padding: 12px 20px;
     text-shadow: none;
@@ -50,6 +51,7 @@
     flex-direction: column;
     border-top-right-radius: 80px;
     gap: 10px;
+    box-sizing: border-box;
 
     &_content {
         width: 100%;

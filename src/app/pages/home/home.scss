@@ -107,10 +107,7 @@
             margin: 0;
             width: 100%;
 
-            li {
-                display: flex;
-                width: 100%;
-            }
+
         }
 
         &-list-filtered_header {
@@ -132,9 +129,5 @@
         padding: 0;
         width: 100%;
 
-        & li {
-            display: flex;
-            width: 100%;
-        }
     }
 }
