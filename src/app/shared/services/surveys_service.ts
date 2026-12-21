@@ -10,6 +10,7 @@ export class Surveys {
     private dbService = inject(Supabase);
     categories = signal<Category[]>([]);
     surveys = signal<DBSurvey[]>([]);
+    firstloadSurveys = false;
 
     async loadCategories() {
         let dbCategories = await this.dbService.loadCategoriesfromDB()
@@ -21,6 +22,12 @@ export class Surveys {
         let dbSurveys = await this.dbService.loadSurveysfromDB()
         if (!dbSurveys) return;
         this.surveys.set(dbSurveys);
+        if (!this.firstloadSurveys) {
+            this.dbService.subscribeDB(() => {
+                this.loadSurveys();
+            });
+            this.firstloadSurveys = true;
+        }
     }
 
     async createSurvey(formInput: SurveyFormInput) {

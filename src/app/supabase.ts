@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { createClient, SupabaseClient } from '@supabase/supabase-js'
+import { createClient, RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 import { Survey, SurveyFormInput } from './shared/models/survey.interface';
 import { FormQuestion, Question, QuestionFromInput } from './shared/models/question.interface';
 import { Answers, AnswersFormInput } from './shared/models/answers.interface';
@@ -7,6 +7,9 @@ import { Answers, AnswersFormInput } from './shared/models/answers.interface';
 @Service()
 export class Supabase {
     private client: SupabaseClient;
+    channel: RealtimeChannel | undefined
+    tables = ['surveys', 'questions', 'answers']
+
     constructor() {
         const supabaseUrl = "https://hfjjdcadtadsskxuqfvd.supabase.co";
         const supabaseKey = "sb_publishable_W9gVNFW5mUFaEd2sZ2-EUg_lH7kbYpa"
@@ -34,6 +37,27 @@ export class Supabase {
         if (!surveys) return
         console.log(surveys);
         return surveys
+    }
+
+    subscribeDB(onUpdate: () => void) {
+        this.channel = this.supabase.channel('custom-all-channel')
+
+        for (const table of this.tables) {
+            this.channel.on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table },
+                (payload) => {
+                    console.log(`Änderung in ${payload.table}:`, payload.eventType, payload)
+                    onUpdate();
+                }
+            )
+        }
+
+        this.channel.subscribe()
+        return () => {
+            if (!this.channel) return
+            this.supabase.removeChannel(this.channel)
+        }
     }
 
     async insertSurvey(formInput: SurveyFormInput) {
