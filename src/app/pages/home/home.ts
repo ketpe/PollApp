@@ -70,9 +70,9 @@ export class Home {
     if (filterIsActive) return;
     this.filterActive.update((value) => !value);
   }
+
   onSelectCategory(selected: Category | "All Surveys" | null) {
     this.selectedCategory.set(selected)
-
   }
 }
 

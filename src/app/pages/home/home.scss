@@ -124,10 +124,24 @@
     &-surveys-filtered-list {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto 1fr;
+        height: 422px;
+        overflow-y: auto;
         list-style: none;
         gap: 16px;
         padding: 0;
         width: 100%;
 
+
+        &::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: color.$primary-orange;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
     }
 }

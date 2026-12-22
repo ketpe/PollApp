@@ -24,7 +24,7 @@
                 <p class="home_main-surveys-list-soonending-info">No ending soon surveys right now</p>
                 } @else {
                 <ul class="home_main-surveys-list-soonending-content">
-                    @for (survey of soonEndingSurveys(); track $index) {
+                    @for (survey of soonEndingSurveys().slice(0, 3); track $index) {
                     <li><app-highlight-card source="highlight" [currentSurvey]="survey"></app-highlight-card></li>}
                 </ul>
                 }
