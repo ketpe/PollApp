@@ -8,11 +8,11 @@ import { NewSurveyDialog } from '../../shared/components/new-survey-dialog/new-s
 import { Button } from '../../shared/components/button/button';
 import { Category } from '../../shared/models/category.interface';
 import { Survey } from '../../shared/models/survey.interface';
-import { log } from 'console';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
-  imports: [HomeHeader, HighlightCard, FilterButton, DropDownMenu, NewSurveyDialog, Button],
+  imports: [HomeHeader, HighlightCard, FilterButton, DropDownMenu, NewSurveyDialog, Button, RouterLink],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -22,6 +22,7 @@ export class Home {
   @ViewChild('surveyDialogComp') surveyDialog!: NewSurveyDialog;
   filterActive = signal<boolean>(true);
   selectedCategory = signal<Category | null | 'All Surveys'>(null);
+
 
   async ngOnInit() {
     await this.surveyService.loadCategories();

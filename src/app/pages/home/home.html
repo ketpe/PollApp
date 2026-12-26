@@ -1,6 +1,6 @@
 <div class="home_wrapper">
     <header class="home_header">
-        <app-home-header class="home_header-img"></app-home-header>
+        <app-home-header [surveyPage]="false" class="home_header-img"></app-home-header>
     </header>
     <main class="home_main">
         <section class="home_main-hero">
@@ -25,7 +25,8 @@
                 } @else {
                 <ul class="home_main-surveys-list-soonending-content">
                     @for (survey of soonEndingSurveys().slice(0, 3); track $index) {
-                    <li><app-highlight-card source="highlight" [currentSurvey]="survey"></app-highlight-card></li>}
+                    <li><a [routerLink]="['survey', survey.id]"><app-highlight-card source="highlight"
+                                [currentSurvey]="survey"></app-highlight-card></a></li>}
                 </ul>
                 }
             </article>
@@ -43,7 +44,12 @@
                 <aside class="home_main-surveys-filtered-content">
                     <ul class="home_main-surveys-filtered-list">
                         @for (survey of activeOrPastSurveys(); track $index) {
-                        <li><app-highlight-card source="survey" [currentSurvey]="survey"></app-highlight-card></li>}
+                        <li>
+                            <a [routerLink]="['survey', survey.id]">
+                                <app-highlight-card source="survey" [currentSurvey]="survey"></app-highlight-card>
+                            </a>
+                        </li>
+                        }
                     </ul>
                 </aside>
             </article>

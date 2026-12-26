@@ -35,7 +35,6 @@ export class Supabase {
             .select('*, categories(*),questions(*, answers(*))')
             .order('survey_due_date', { ascending: true, nullsFirst: false })
         if (!surveys) return
-        console.log(surveys);
         return surveys
     }
 

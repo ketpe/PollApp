@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,15 @@ import { Component } from '@angular/core';
   styleUrl: './home-header.scss',
   templateUrl: './home-header.html',
 })
-export class HomeHeader {}
+export class HomeHeader {
+
+  surveyPage = input<boolean>(false);
+
+  imgPath = computed(() => {
+    let currentPath = "";
+    this.surveyPage() === true ? currentPath = "/icons/Logo-purpel.svg" : currentPath = "/icons/Logo-yellow.svg"
+    return currentPath
+  })
+
+
+}
